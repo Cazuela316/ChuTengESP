@@ -32,7 +32,7 @@ on LoadGameLoc
   put readFile() into gg
   if gg <> false then
     if line 1 of gg <> "***ChuTeng-SaveData***" then 
-      alert "Å@ÉfÅ[É^ÉZÅ[ÉuÇÃÉtÉ@ÉCÉãÇ≈ÇÕÇ†ÇËÇ‹ÇπÇÒÅBê≥ÇµÇ¢ÉtÉ@ÉCÉãÇëIëÇµÇƒÇ≠ÇæÇ≥Ç¢ÅB"
+      alert "　データセーブのファイルではありません。正しいファイルを選択してください。"
       play done
     else
       initgame
@@ -99,7 +99,7 @@ on LoadGameLoc
       
       cursoroff
       go to integer(value(line 103 of gg)) of movie (line 102 of gg)
-      -- **ç≈å„Ç…äJÇ¢ÇƒÇ¢ÇΩÉtÉåÅ[ÉÄÇ÷ÉWÉÉÉìÉv
+      -- **最後に開いていたフレームへジャンプ
       -- puppetSound 0 
     end if
   else
@@ -128,7 +128,7 @@ end
 on exitFrame
   initGame
   getRootDir
-  appendItem "íÜìVî’"
+  appendItem "中天盤"
   goFMov "a3x","amanog:amamain.dir"
 end
 

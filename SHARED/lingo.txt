@@ -1,9 +1,9 @@
 === miembro 500    (cast 19) ===
---Å@ã§óLÉÄÅ[ÉrÅ[ÉXÉNÉäÉvÉg
+--　共有ムービースクリプト
 
 
---Å@ÉvÉçÉOÉâÉÄÇÃèâä˙âªÇçsÇ§
---Å@ëSëÃÇ≈ÅAàÍìxÇæÇØé¿çsÇ≥ÇÍÇÈÇ◊Ç´
+--　プログラムの初期化を行う
+--　全体で、一度だけ実行されるべき
 on initProgram
   global loadx
   global rootdir
@@ -22,13 +22,13 @@ on initGame
   initList
   initMovie
   
-  --Å@ï¬Ç∂ÇΩÉoÉbÉO
+  --　閉じたバッグ
   drawCloseBag
 end  
 
 
---Å@äeÉÄÅ[ÉrÅ[ÇÕÅAon startMovieÇ≈åƒÇ—èoÇµÅAÉÄÅ[ÉrÅ[ÇÃç≈èâÇ…ïKÇ∏é¿çsÇ∑ÇÈÇ±Ç∆
---Å@Ç‡ÇµÇ≠ÇÕÅAÇ±ÇÍÇ∆ìØÇ∂ÇÊÇ§Ç»èàóùÇçsÇ§Ç±Ç∆
+--　各ムービーは、on startMovieで呼び出し、ムービーの最初に必ず実行すること
+--　もしくは、これと同じような処理を行うこと
 on initMovie
   global bagFlag
   global canSave
@@ -40,7 +40,7 @@ on initMovie
   
   saveDisable
   
-  --Å@É}ÉEÉXÉJÅ[É\ÉãÇÃê›íËÇÇ∑ÇÈ  
+  --　マウスカーソルの設定をする  
   set the cursor of sprite 3 to [702,703]
   set the cursor of sprite 4 to [704,705]
   set the cursor of sprite 5 to [700,701]
@@ -50,7 +50,7 @@ on initMovie
   end repeat
   
   
-  --Å@ÉoÉbÉOÇÃï\é¶à íuÇÃê›íË
+  --　バッグの表示位置の設定
   repeat with i=39 to 45
     set the puppet of sprite i to true
     set the ink of sprite i to 36
@@ -94,7 +94,7 @@ on setloadx
   set loadx=TRUE
 end
 
---Å@ÇªÇÃÉVÅ[ÉìÇ≈ÇÃÇ›óLå¯Ç»ïœêîÇèâä˙âªÇ∑ÇÈ
+--　そのシーンでのみ有効な変数を初期化する
 on initTempVariable
   global dma,dmb,dmc,dmd,dme,dmf
   set dma=0
@@ -105,29 +105,29 @@ on initTempVariable
   set dmf=0
 end
 
---Å@ÉVÅ[ÉìÇÃç≈èâÇ…ïKÇ∏é¿çsÇ∑ÇÈÇ±Ç∆
---Å@initScene ÉVÅ[ÉìÇÃñºëO
+--　シーンの最初に必ず実行すること
+--　initScene シーンの名前
 on initScene sname
   global loadx
   if loadx=TRUE then
     popPuppet
   else
-    --Å@égópâ¬î\ÉAÉCÉeÉÄÉäÉXÉgÇÉNÉäÉAÅ[  
+    --　使用可能アイテムリストをクリアー  
     clrCanUse
     
-    --Å@ÉVÅ[ÉìñºÇ∆ÅAégópíÜÉAÉCÉeÉÄÇÉNÉäÉAÅ[  
+    --　シーン名と、使用中アイテムをクリアー  
     clrSFlag
     
-    --Å@äeÉVÅ[ÉìÇ™àÍéûìIÇ…égópÇ∑ÇÈïœêîÇèâä˙âªÇ∑ÇÈ
+    --　各シーンが一時的に使用する変数を初期化する
     initTempVariable
     
-    --Å@ÉVÅ[ÉìÇÃñºëOÇêÈåæÇ∑ÇÈ
+    --　シーンの名前を宣言する
     ThisSceneIs sname
     
-    --Å@âÊñ Ç…ï\é¶ÇµÇƒÇ¢ÇÈÉÅÉbÉZÅ[ÉWÇè¡ãéÇ∑ÇÈ  
+    --　画面に表示しているメッセージを消去する  
     clrMsg
     
-    --Å@ÉoÉbÉOÇï\é¶Ç∑ÇÈ  
+    --　バッグを表示する  
     drawBag
   end if
   set loadx=FALSE
@@ -135,45 +135,45 @@ end
 
 
 
---Å@èåèä÷åWÅ@---------------------------------------------------------------------
+--　条件関係　---------------------------------------------------------------------
 
---Å@ÇªÇÃÉVÅ[ÉìÇ≈ÇÃÇ›óLå¯Ç»ÅuÉVÅ[ÉìñºÅvÅuégópíÜÉAÉCÉeÉÄñºÅvÇÉNÉäÉAÅ[Ç∑ÇÈ
+--　そのシーンでのみ有効な「シーン名」「使用中アイテム名」をクリアーする
 on clrSFlag
   thisSceneIs ""
   --  usingItemIs ""
   clrUsingItem
 end
 
---Å@égópâ¬î\ÉAÉCÉeÉÄÉäÉXÉgÇèâä˙âªÇ∑ÇÈ
---Å@äeÉVÅ[ÉìÇ≈égópâ¬î\Ç»ÉAÉCÉeÉÄÉäÉXÉgÇ»ÇÃÇ≈ÅAäeÉVÅ[ÉìÇ≈ñàâÒèâä˙âªÇ∑ÇÈ
+--　使用可能アイテムリストを初期化する
+--　各シーンで使用可能なアイテムリストなので、各シーンで毎回初期化する
 on clrCanUse
   global canUseList
   set canUseList=[]
 end
 
 
---Å@ÉVÅ[ÉìÇÃñºëOÇÉZÉbÉgÇ∑ÇÈ
+--　シーンの名前をセットする
 on ThisSceneIs str
   global sceneName
   set sceneName=str
 end
 
---Å@ÉVÅ[ÉìÇÃÇΩÇ¡ÇΩç°égópÇµÇΩÉAÉCÉeÉÄñºÇÉZÉbÉgÇ∑ÇÈ
+--　シーンのたった今使用したアイテム名をセットする
 on UsingItemIs str
   global usingItem
   set usingItem=str
 end
 
---Å@ÉAÉCÉeÉÄégópÇÃîªíËÇ™èIÇÌÇ¡ÇΩÇÁÅAÇ±ÇÍÇ≈ÉNÉäÉAÅ[ÇµÇÊÇ§
---Å@ÉVÅ[ÉìÇ™ïœÇÌÇÍÇŒÅAé©ìÆìIÇ…ÉNÉäÉAÅ[Ç≥ÇÍÇÈÇ™ÅAìØÇ∂ÉVÅ[ÉìÇ≈ÅAgo to the frame
---Å@ÇégópÇµÇƒÇ¢ÇÈèÍçáÇ»ÇÒÇ©Ç…égÇ®Ç§
+--　アイテム使用の判定が終わったら、これでクリアーしよう
+--　シーンが変われば、自動的にクリアーされるが、同じシーンで、go to the frame
+--　を使用している場合なんかに使おう
 on clrUsingItem
   UsingItemIs ""
 end
 
 
---Å@ÉVÅ[ÉìÇÃñºëOÇÉ`ÉFÉbÉNÇ∑ÇÈ
---Å@ÇªÇÃÉVÅ[ÉìÇ»ÇÁÇŒÇîÇíÇïÇÖÅ@ÇªÇ§Ç≈Ç»ÇØÇÍÇŒÇÜÇÅÇåÇìÇÖ
+--　シーンの名前をチェックする
+--　そのシーンならばｔｒｕｅ　そうでなければｆａｌｓｅ
 on IsThisScene str
   global sceneName
   if sceneName=str then
@@ -183,8 +183,8 @@ on IsThisScene str
   end if
 end
 
---Å@égópíÜÇÃÉAÉCÉeÉÄñºÇÇÉ`ÉFÉbÉNÇ∑ÇÈ
---Å@égÇ¡ÇƒÇ¢ÇÈÇ»ÇÁÇŒÇîÇíÇïÇÖÅ@ÇªÇ§Ç≈Ç»ÇØÇÍÇŒÇÜÇÅÇåÇìÇÖ
+--　使用中のアイテム名ををチェックする
+--　使っているならばｔｒｕｅ　そうでなければｆａｌｓｅ
 on IsUsingItem str
   global usingItem
   if usingItem=str then
@@ -196,11 +196,11 @@ end
 
 
 
---Å@ÉAÉCÉeÉÄÉäÉXÉgä÷åWÅ@-----------------------------------------------------------
+--　アイテムリスト関係　-----------------------------------------------------------
 
---Å@ÉAÉCÉeÉÄÉäÉXÉgÇ∆èåèÉäÉXÉgÇèâä˙âªÇ∑ÇÈ
---Å@égópñ@Å@initList
---Å@ç≈èâÇ…é¿çsÇµÇ»Ç¢Ç∆ÅAÉGÉâÅ[Ç…Ç»ÇÈ
+--　アイテムリストと条件リストを初期化する
+--　使用法　initList
+--　最初に実行しないと、エラーになる
 on initList
   global itemList
   global conditionList
@@ -211,15 +211,15 @@ on initList
   initPuppetList
 end
 
---Å@ÉAÉCÉeÉÄÇéùÇøï®Ç…í«â¡Ç∑ÇÈ
---Å@égópñ@Å@appendItem ÉAÉCÉeÉÄÇÃñºëOÅiÉXÉgÉäÉìÉOÅj
---Å@ÉAÉCÉeÉÄÇÕitemListÇ…í«â¡Ç≥ÇÍÇÈ
+--　アイテムを持ち物に追加する
+--　使用法　appendItem アイテムの名前（ストリング）
+--　アイテムはitemListに追加される
 on appendItem itm
   global itemList
   
   if not existItem(itm) then
     if count(itemList)>100 then
-      --    alert "Ç±ÇÍà»è„Ç‡ÇƒÇ‹ÇπÇÒ"
+      --    alert "これ以上もてません"
       nothing
     else
       append itemList,itm
@@ -227,9 +227,9 @@ on appendItem itm
   end if
 end
 
---Å@ÉAÉCÉeÉÄÇéùÇøï®Ç©ÇÁçÌèúÇ∑ÇÈ
---Å@égópñ@Å@deleteItem ÉAÉCÉeÉÄÇÃñºëOÅiÉXÉgÉäÉìÉOÅj
---Å@ÉAÉCÉeÉÄÇÕitemListÇ©ÇÁçÌèúÇ≥ÇÍÇÈ
+--　アイテムを持ち物から削除する
+--　使用法　deleteItem アイテムの名前（ストリング）
+--　アイテムはitemListから削除される
 on deleteItem itm
   global itemList
   
@@ -241,10 +241,10 @@ on deleteItem itm
   end repeat
 end
 
---Å@ÉAÉCÉeÉÄÇ™éùÇøï®Ç…ä‹Ç‹ÇÍÇÈÇ©Çí≤Ç◊ÇÈ
---Å@égópñ@Å@existItem(ÉAÉCÉeÉÄÇÃñºëOÅiÉXÉgÉäÉìÉO))
---Å@ópó·Å@Å@existItem("ååÇÃïÛéÏ")
---Å@ï‘ílÅ@Å@éùÇøï®Ç…Ç†ÇÍÇŒtrueÅ@Ç»ÇØÇÍÇŒfalse
+--　アイテムが持ち物に含まれるかを調べる
+--　使用法　existItem(アイテムの名前（ストリング))
+--　用例　　existItem("血の宝珠")
+--　返値　　持ち物にあればtrue　なければfalse
 on existItem itm
   global itemList
   
@@ -257,13 +257,13 @@ on existItem itm
 end
 
 
---Å@ÉAÉCÉeÉÄÇégópâ¬î\ÉAÉCÉeÉÄÉäÉXÉgÇ…í«â¡Ç∑ÇÈ
+--　アイテムを使用可能アイテムリストに追加する
 on appendCanUse itm
   global canUseList
   
   if not existCanUse(itm) then
     if count(canUseList)>100 then
-      --      alert "égópâ¬î\ÉAÉCÉeÉÄÉäÉXÉgÇ™Ç¢Ç¡ÇœÇ¢Ç≈Ç∑"
+      --      alert "使用可能アイテムリストがいっぱいです"
       nothing
     else
       append canUseList,itm
@@ -271,7 +271,7 @@ on appendCanUse itm
   end if
 end
 
---Å@ÉAÉCÉeÉÄÇÃÇ∑Ç◊ÇƒÇégópâ¬î\ÉäÉXÉgÇ…í«â¡Ç∑ÇÈ
+--　アイテムのすべてを使用可能リストに追加する
 on appendCanUseAll
   global itemList
   
@@ -281,7 +281,7 @@ on appendCanUseAll
 end
 
 
---Å@égópâ¬î\ÉAÉCÉeÉÄÉäÉXÉgÇ©ÇÁçÌèúÇ∑ÇÈ
+--　使用可能アイテムリストから削除する
 on deleteCanUse itm
   global canUseList
   
@@ -293,8 +293,8 @@ on deleteCanUse itm
   end repeat
 end
 
---Å@ÉAÉCÉeÉÄÇ™égópâ¬î\ÉAÉCÉeÉÄÇ…ä‹Ç‹ÇÍÇÈÇ©Çí≤Ç◊ÇÈ
---Å@ï‘ílÅ@Å@ä‹Ç‹ÇÍÇÍÇŒtrueÅ@Ç»ÇØÇÍÇŒfalse
+--　アイテムが使用可能アイテムに含まれるかを調べる
+--　返値　　含まれればtrue　なければfalse
 on existCanUse itm
   global canUseList
   
@@ -306,8 +306,8 @@ on existCanUse itm
   return false
 end
 
---Å@ÉÅÉbÉZÅ[ÉWÇï\é¶ÇµÇƒÅAÉAÉCÉeÉÄÇéËÇ…ì¸ÇÍÇÈ
---Å@ã§óLÉLÉÉÉXÉgÅAÇ‡ÇµÇ≠ÇÕäeÉÄÅ[ÉrÅ[Ç…Å@"ÉAÉCÉeÉÄñºmes"Çì¸ÇÍÇƒÇ®Ç≠Ç±Ç∆
+--　メッセージを表示して、アイテムを手に入れる
+--　共有キャスト、もしくは各ムービーに　"アイテム名mes"を入れておくこと
 on getItem itemName
   puppetSound "GETTING AN ITEM"
   putMsg itemName & "mes",0
@@ -321,7 +321,7 @@ on getItem itemName
   puppetSound 0
 end
 
---Å@âπÇñ¬ÇÁÇµÇƒÅAÉÅÉbÉZÅ[ÉWÇï\é¶Ç∑ÇÈÇæÇØ
+--　音を鳴らして、メッセージを表示するだけ
 on getItemx itemName
   puppetSound "GETTING AN ITEM"
   putMsg itemName & "mes",0
@@ -333,7 +333,7 @@ on getItemx itemName
   puppetSound 0
 end
 
---Å@usingItemÇ™éwÇµÇƒÇ¢ÇÈÉAÉCÉeÉÄÇitemListÇ©ÇÁçÌèúÇ∑ÇÈ
+--　usingItemが指しているアイテムをitemListから削除する
 on deleteThisItem
   global usingItem
   deleteItem(usingItem)
@@ -343,8 +343,8 @@ end
 
 
 
---Å@èåèÇí«â¡Ç∑ÇÈ
---Å@égópñ@Å@appendCondition èåèÅiÉXÉgÉäÉìÉOÅj
+--　条件を追加する
+--　使用法　appendCondition 条件（ストリング）
 on appendCondition itm
   global conditionList
   
@@ -357,8 +357,8 @@ on appendCondition itm
   end if
 end
 
---Å@èåèÇçÌèúÇ∑ÇÈ
---Å@égópñ@Å@deleteCondition èåèÅiÉXÉgÉäÉìÉOÅj
+--　条件を削除する
+--　使用法　deleteCondition 条件（ストリング）
 on deleteCondition itm
   global conditionList
   
@@ -370,10 +370,10 @@ on deleteCondition itm
   end repeat
 end
 
---Å@èåèÇ™ê¨óßÇ∑ÇÈÇ©Çí≤Ç◊ÇÈ
---Å@égópñ@Å@existCondition(èåèÅiÉXÉgÉäÉìÉO))
---Å@ópó·Å@Å@existCondition("ååÇÃïÛéÏ")
---Å@ï‘ílÅ@Å@éùÇøï®Ç…Ç†ÇÍÇŒtrueÅ@Ç»ÇØÇÍÇŒfalse
+--　条件が成立するかを調べる
+--　使用法　existCondition(条件（ストリング))
+--　用例　　existCondition("血の宝珠")
+--　返値　　持ち物にあればtrue　なければfalse
 on existCondition itm
   global conditionList
   
@@ -407,8 +407,8 @@ end
 
 
 ----
---Å@ÉÅÉbÉZÅ[ÉWÇï\é¶Ç∑ÇÈ
---Å@égópñ@Å@putMsgÅ@ÉeÉLÉXÉgÉfÅ[É^ÉLÉÉÉXÉgÇÃénÇ‹ÇËÇÃñºëOÅAÇªÇÍÇ©ÇÁÇ¢Ç≠Ç¬ñ⁄Ç©ÅH
+--　メッセージを表示する
+--　使用法　putMsg　テキストデータキャストの始まりの名前、それからいくつ目か？
 on putMsg cn,plus
   set the puppet of sprite 37 to true
   set the ink of sprite 37 to 36
@@ -422,8 +422,8 @@ on putMsg cn,plus
   updateStage
 end
 
---Å@ÉÅÉbÉZÅ[ÉWÇï\é¶ÇµÇƒÅAàÍíËéûä‘ë“Ç¬
---Å@égópñ@Å@putWaitMsgÅ@ÉeÉLÉXÉgÉfÅ[É^ÉLÉÉÉXÉgÇÃénÇ‹ÇËÇÃñºëOÅAÇªÇÍÇ©ÇÁÇ¢Ç≠Ç¬ñ⁄Ç©
+--　メッセージを表示して、一定時間待つ
+--　使用法　putWaitMsg　テキストデータキャストの始まりの名前、それからいくつ目か
 on putWaitMsg cn,plus
   putMsg cn,plus
   wait 180
@@ -438,17 +438,17 @@ on wait xx
 end
 
 
---Å@ÉÅÉbÉZÅ[ÉWÇÉNÉäÉAÅ[Ç∑ÇÈ
+--　メッセージをクリアーする
 on clrMsg
   putMsg "textClear",0  
 end
 
 
 
---Å@ÉWÉÉÉìÉvä÷åWÉnÉìÉhÉâÅ[Å@--------------------------------------------------
---Å@ÉJÅ[É\Éãê›íËÅAÉVÅ[ÉìïœêîÉNÉäÉAÅ[ÇÇµÇƒÅAéwíËÇÃïîï™Ç…ÉWÉÉÉìÉvÇ∑ÇÈ
+--　ジャンプ関係ハンドラー　--------------------------------------------------
+--　カーソル設定、シーン変数クリアーをして、指定の部分にジャンプする
 
---Å@ìØàÍÉÄÅ[ÉrÅ[ì‡ÇÃÅAÉVÅ[Éìä‘ÉWÉÉÉìÉv
+--　同一ムービー内の、シーン間ジャンプ
 on goL label
   go to label
 end
@@ -457,7 +457,7 @@ on goF label
   go to label
 end
 
---Å@endThenGoÇ≈ÇpÇsÇ™çƒê∂Ç≥ÇÍÇΩÇÁÅAÉJÅ[É\ÉãÇ™å≥Ç…ñﬂÇÈÇÃÇ≈ÅAÇ±ÇÍÇ≈Ç¢Ç¢ÇÃÇæ
+--　endThenGoでＱＴが再生されたら、カーソルが元に戻るので、これでいいのだ
 on goFnt
   go to the frame+1
 end  
@@ -466,9 +466,9 @@ on goR label
   go to label
 end
 
---Å@ÉNÉCÉbÉNÉ^ÉCÉÄÇ™èIÇÌÇ¡ÇΩÇÁÅAéwíËÇ≥ÇÍÇΩÉVÅ[ÉìÇ…ÉWÉÉÉìÉvÇ∑ÇÈ
---Å@égópñ@Å@endThenGo îÚÇ—êÊÉâÉxÉã
---Å@ópó·Å@Å@endThenGo "a3"
+--　クイックタイムが終わったら、指定されたシーンにジャンプする
+--　使用法　endThenGo 飛び先ラベル
+--　用例　　endThenGo "a3"
 on endThenGo label
   if the movieTime of sprite 35 < the duration of cast the castNum of sprite 35 then
     go to the frame
@@ -477,9 +477,9 @@ on endThenGo label
   end if
 end
 
---Å@ÉNÉCÉbÉNÉ^ÉCÉÄÇ™èIÇÌÇ¡ÇΩÇÁÅAéwíËÇ≥ÇÍÇΩï ÉÄÅ[ÉrÅ[Ç…ÉWÉÉÉìÉvÇ∑ÇÈ
---Å@égópñ@Å@endThenGoFMov îÚÇ—êÊÉâÉxÉã
---Å@ópó·Å@Å@endThenGoFMov "a3"
+--　クイックタイムが終わったら、指定された別ムービーにジャンプする
+--　使用法　endThenGoFMov 飛び先ラベル
+--　用例　　endThenGoFMov "a3"
 on endThenGoFMov label,lmovie
   if the movieTime of sprite 35 < the duration of cast the castNum of sprite 35 then
     go to the frame
@@ -488,7 +488,7 @@ on endThenGoFMov label,lmovie
   end if
 end
 
---Å@ï ÉÄÅ[ÉrÅ[ä‘ÉWÉÉÉìÉv
+--　別ムービー間ジャンプ
 on goFMov label,lmovie
   global rtmovie
   global rootdir
@@ -514,7 +514,7 @@ on goFMov label,lmovie
   end if
 end
 
---Å@ï ÉÄÅ[ÉrÅ[ä‘ÉRÅ[Éã
+--　別ムービー間コール
 on playFMov label,lmovie
   global rootdir
   
@@ -540,7 +540,7 @@ on playFMov label,lmovie
 end
 
 
---Å@goFMovÇ≈åƒÇ—èoÇ≥ÇÍÇΩÉÄÅ[ÉrÅ[Ç©ÇÁÅAå≥ÇÃÉÄÅ[ÉrÅ[Ç…ñﬂÇÈ
+--　goFMovで呼び出されたムービーから、元のムービーに戻る
 on retLMov label
   retMov label
 end
@@ -561,7 +561,7 @@ on retMov label
 end
 
 on cursoroff
-  --Å@ÉfÉBÉåÉNÉ^Å[égÇ¢ÇÃê_Å@çÇñÿïqåıólÇÃÇ®ímåbÇ…ÇÊÇËÅAÉEÉBÉìÉhÅ[ÉYÇ≈ÇÃGPEÇÕÇ»Ç≠Ç»Ç¡ÇΩ  
+  --　ディレクター使いの神　高木敏光様のお知恵により、ウィンドーズでのGPEはなくなった  
   cursor 0
   repeat with i=1 to 48
     set the cursor of sprite i to 0
@@ -569,10 +569,10 @@ on cursoroff
 end
 
 === miembro 512    (cast 150) ===
--- DOSÇÃÉpÉXÇ…ïœä∑Ç∑ÇÈ
---Å@go to movie rootdir & pathtodos("battle:end.dir")Å@ÇÃÇÊÇ§Ç…égópÇ∑ÇÈ
---Å@Ç±ÇÒÇ»Ç±Ç∆ÇÇ‚ÇÈÇÊÇËÅAëäëŒÉpÉXÇégÇ¡ÇΩï˚Ç™Ç¢Ç¢
---Å@É}ÉbÉNÅAÉEÉBÉìÉhÅ[ÉYÅAÇ«ÇøÇÁÇ≈Ç‡égÇ¶ÇÈÉtÉ@ÉCÉããÊêÿÇËéqÇÕÇ»Ç¢ÇÃÇæÇÎÇ§Ç©ÅEÅEÅE
+-- DOSのパスに変換する
+--　go to movie rootdir & pathtodos("battle:end.dir")　のように使用する
+--　こんなことをやるより、相対パスを使った方がいい
+--　マック、ウィンドーズ、どちらでも使えるファイル区切り子はないのだろうか・・・
 on pathtodos src
   if machineType()<256 then
     return src
@@ -600,19 +600,19 @@ on gohb
 end
 
 === miembro 510    (cast 296) ===
---Å@ÉLÉÉÉXÉgÉXÉNÉäÉvÉgÇ≈ÅAÉoÉbÉOÇÉ_ÉuÉãÉNÉäÉbÉNÇ∑ÇÈÇ∆Ç±Ç±Ç…îÚÇ‘ÇÊÇ§Ç…ê›íËÇµÇƒÇ†ÇÈÅB
+--　キャストスクリプトで、バッグをダブルクリックするとここに飛ぶように設定してある。
 on clickBag
   global bagFlag
   if bagFlag then
-    -- ÉoÉbÉOÇï¬Ç∂ÇÈ
+    -- バッグを閉じる
     closeBag
   else
-    --ÉoÉbÉOÇäJÇ≠
+    --バッグを開く
     openBag
   end if
 end
 
---Å@ÉoÉbÉOÇï¬Ç∂ÇÈ
+--　バッグを閉じる
 on closeBag
   global bagFlag
   set bagFlag=false
@@ -621,7 +621,7 @@ on closeBag
   updateStage
 end
 
---Å@ÉoÉbÉOÇäJÇ≠
+--　バッグを開く
 on openBag
   global bagFlag
   set bagFlag=true
@@ -630,7 +630,7 @@ on openBag
   updateStage
 end
 
---Å@ï¬Ç∂ÇΩÉoÉbÉOÇâÊñ Ç…ï\é¶Ç∑ÇÈ
+--　閉じたバッグを画面に表示する
 on drawCloseBag
   set the castNum of sprite 45 to the number of cast "bagClose"
   repeat with i=39 to 44
@@ -639,7 +639,7 @@ on drawCloseBag
   updateStage
 end
 
---Å@ÉoÉbÉOÇâÊñ Ç©ÇÁè¡Ç∑
+--　バッグを画面から消す
 on eraseBag
   repeat with i=39 to 45
     set the visibility of sprite i to false
@@ -649,7 +649,7 @@ end
 
 
 
---Å@äJÇ¢ÇΩÉoÉbÉOÇâÊñ Ç…ï\é¶Ç∑ÇÈ
+--　開いたバッグを画面に表示する
 on drawOpenBag
   global itemList
   global iln
@@ -703,7 +703,7 @@ on scroll xx
 end
 
 
---Å@Ç∑Ç◊ÇƒÇÃÉAÉCÉeÉÄÇéËÇ…ì¸ÇÍÇÈ
+--　すべてのアイテムを手に入れる
 on getAllItem
   global itemList
   repeat with i=the number of cast "itemBegin"+1 to the number of cast "itemEnd"-1
@@ -712,19 +712,19 @@ on getAllItem
 end
 
 
---Å@âÊñ â∫ïîÇÃÉAÉCÉeÉÄÇÉ_ÉuÉãÉNÉäÉbÉNÇ∑ÇÈÇ∆Ç±Ç±Ç…îÚÇÒÇ≈Ç≠ÇÈ
+--　画面下部のアイテムをダブルクリックするとここに飛んでくる
 on useItem
   global usingItem
   global reent
   --    UsingItemIs the name of cast (the mouseCast)
   UsingItemIs the name of cast (the castNum of sprite ClickOn())
   
-  --Å@ëOÉoÅ[ÉWÉáÉìÇ≈ÇÕäeÉÄÅ[ÉrÅ[Ç≈íËã`Ç≥ÇÍÇÈitemHandlerÇåƒÇ—èoÇµÇƒÇ¢ÇΩÇ™ÅAîpé~ÇµÇΩ
+  --　前バージョンでは各ムービーで定義されるitemHandlerを呼び出していたが、廃止した
   
   if not existCanUse(usingItem) then
     set reent=TRUE
     set oldmsg=the castNum of sprite 37
-    putWaitMsg "Ç»Ç…Ç‡Ç®Ç±ÇÁÇ»Ç©Ç¡ÇΩ",0
+    putWaitMsg "なにもおこらなかった",0
     clrUsingItem
     set the castNum of sprite 37 to oldmsg
     set reent=FALSE
@@ -739,8 +739,8 @@ on ucx
   end if  
 end
 
---Å@ÉoÉbÉOÇï`âÊÇ∑ÇÈ
---Å@ÉÄÅ[ÉrÅ[Ç™ïœÇÌÇ¡ÇΩÇ∆Ç´ÅAon startMovieÇ≈é¿çsÇ≥ÇÍÇÈÇ◊Ç´ÉnÉìÉhÉâÅ[
+--　バッグを描画する
+--　ムービーが変わったとき、on startMovieで実行されるべきハンドラー
 on drawBag
   global bagnodraw
   global bagFlag
@@ -758,15 +758,15 @@ on drawBag
 end
 
 
---Å@É`ÉÉÉìÉlÉãÇRÇTÅiíÜìVÇÃÉNÉCÉbÉNÉ^ÉCÉÄÉ`ÉÉÉìÉlÉãÅjÇÃÉÄÅ[ÉrÅ[É^ÉCÉÄÇÉZÉbÉgÇ∑ÇÈ
---  repeat while the movieTime of sprite 35 <> mtÅ@--Ç±ÇÍÇ™Ç†ÇÈÇ∆WindowsÇ≈ÇÕñ≥å¿ÉãÅ[ÉvÇ…Ç»ÇÈ
+--　チャンネル３５（中天のクイックタイムチャンネル）のムービータイムをセットする
+--  repeat while the movieTime of sprite 35 <> mt　--これがあるとWindowsでは無限ループになる
 --  end repeat
 on setMovieTime mt
   set the movieTime of sprite 35 to mt
 end
 
 
---Å@Ç®â…Ç»ÇÁÇ´ÇƒÇÊÇÀ
+--　お暇ならきてよね
 on idle
   global eMenu,canSave
   if the mouseV<24 and eMenu=0 then
@@ -782,7 +782,7 @@ on idle
   end if
 end
 
---Å@âπÇÃëÂÇ´Ç≥ÉÅÉjÉÖÅ[ÇÃåªç›ÇÃâπÇÃëÂÇ´Ç≥ÇÉ}Å[ÉNÇ∑ÇÈ
+--　音の大きさメニューの現在の音の大きさをマークする
 on CheckMarkSoundMenu
   if the soundLevel>=0 and the soundLevel<=7 then set the checkMark of menuItem (the soundLevel+1) of menu "Sound" to true
 end
@@ -815,10 +815,10 @@ on saveGame
   put "***ChuTeng-SaveData***" into line 1 of str
   put the text of cast "halert" into line 3 of str  
   
-  -- 2çsñ⁄=ÉpÉXñºÇ∆ÉtÉ@ÉCÉãñº
+  -- 2行目=パス名とファイル名
   put pathname() & movie() into line 102 of str
   
-  -- 3çsñ⁄=ÉtÉåÅ[ÉÄî‘çÜ
+  -- 3行目=フレーム番号
   put frame() into line 103 of str
   
   put rtmovie into line 105 of str
@@ -882,12 +882,12 @@ end
 
 --
 on writeFile str
-  -- strÇèëÇ´èoÇ∑ÉnÉìÉhÉâ
+  -- strを書き出すハンドラ
   put fileIO(mNew,"?write","ChuTeng") into myObj
   if objectP(myObj) then
     put myObj(mWriteString, str & RETURN  ) into errorCode
     if  errorCode <> 0 then
-      alert "Å@ÉfÅ[É^ÇÃÉZÅ[ÉuÇ…é∏îsÇµÇ‹ÇµÇΩÅB:" && myObj(mError,errorCode)
+      alert "　データのセーブに失敗しました。:" && myObj(mError,errorCode)
       myObj(mDelete)
     else
       myObj(mDispose)
@@ -895,7 +895,7 @@ on writeFile str
     end if
     
   else if myObj <> -43 then
-    alert "Å@ÉfÅ[É^ÇÃÉZÅ[ÉuÇ…é∏îsÇµÇ‹ÇµÇΩÅB:" && fileIO(mError,myObj)
+    alert "　データのセーブに失敗しました。:" && fileIO(mError,myObj)
   end if
 end
 
@@ -923,7 +923,7 @@ end
 
 --
 on readFile
-  -- ÉtÉ@ÉCÉãÇ©ÇÁì«Ç›ÇæÇµÇΩÉfÅ[É^Çï‘Ç∑ä÷êî
+  -- ファイルから読みだしたデータを返す関数
   if machineType()>=256 then
     -- Windows
     put FileIO(mNew,"?read","TXT") into myObj
@@ -936,7 +936,7 @@ on readFile
     myObj(mDispose)
     return output
   else if myObj <> -43 then
-    alert "Å@ÉfÅ[É^ÇÃÉçÅ[ÉhÇ…é∏îsÇµÇ‹ÇµÇΩÅB:" && fileIO(mError,myObj)
+    alert "　データのロードに失敗しました。:" && fileIO(mError,myObj)
   end if
   return false
 end
@@ -952,12 +952,12 @@ on SaveDisable
 end
 
 on canUseMasterKey
-  appendCanUse "êØñúî\åÆ"
-  appendCanUse "ì˙ñúî\åÆ"
-  appendCanUse "åéñúî\åÆ"
-  appendCanUse "êØñúî\åÆï°êª"
-  appendCanUse "ì˙ñúî\åÆï°êª"
-  appendCanUse "åéñúî\åÆï°êª"
+  appendCanUse "星万能鍵"
+  appendCanUse "日万能鍵"
+  appendCanUse "月万能鍵"
+  appendCanUse "星万能鍵複製"
+  appendCanUse "日万能鍵複製"
+  appendCanUse "月万能鍵複製"
 end
 
 on playSound sn

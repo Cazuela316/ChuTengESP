@@ -1,0 +1,135 @@
+=== miembro 15    (cast 6) ===
+on startMovie
+  initMovie
+end
+
+=== miembro 17    (cast 7) ===
+on exitFrame
+  initScene "rm0160"
+  go to the frame
+end
+
+=== miembro 18    (cast 13) ===
+on exitFrame
+  goFMov "retf","hosiloop"
+end
+
+=== miembro 19    (cast 16) ===
+on exitFrame
+  goFMov "retb","hosiloop"
+end
+
+=== miembro 16    (cast 17) ===
+on exitFrame
+  initScene "rm0160"
+  appendCanUse "星万能鍵"
+  appendCanUse "書庫鍵"
+  appendCanUse "合鍵屋鍵"
+  appendCanUse "星万能鍵複製"
+  appendCanUse "書庫鍵複製"
+  appendCanUse "合鍵屋鍵複製"
+  set the visibility of sprite 6 to not existItem("合鍵屋鍵")
+  set the visibility of sprite 7 to not existItem("星万能鍵")
+  set the visibility of sprite 8 to not existItem("書庫鍵")
+end
+
+=== miembro 20    (cast 19) ===
+on mouseUp
+  gohb
+end
+
+=== miembro 21    (cast 20) ===
+on mouseUp
+  gohf
+end
+
+=== miembro 22    (cast 21) ===
+on mouseUp
+  gohf
+end
+
+=== miembro 23    (cast 25) ===
+on mouseUp
+  gohb
+end
+
+=== miembro 12    (cast 36) ===
+on mouseUp
+  if doubleClick() then
+    if existItem("星万能鍵") or existItem("書庫鍵") or existItem("合鍵屋鍵") then
+      nothing
+    else
+      deleteItem("星万能鍵")
+      deleteItem("書庫鍵")
+      deleteItem("合鍵屋鍵")
+      
+      getItem("合鍵屋鍵")
+    end if
+  end if
+end
+
+=== miembro 11    (cast 38) ===
+on exitFrame
+  putMsg("text",0)
+  set the visibility of sprite 6 to not existItem("合鍵屋鍵")
+  set the visibility of sprite 7 to not existItem("星万能鍵")
+  set the visibility of sprite 8 to not existItem("書庫鍵")
+  updateStage
+  
+  if IsUsingItem("合鍵屋鍵") then
+    putWaitMsg "text",1
+    deleteItem "合鍵屋鍵"
+    drawBag
+  else if IsUsingItem("星万能鍵") then
+    putWaitMsg "text",1
+    deleteItem "星万能鍵"
+    drawBag
+  else if IsUsingItem("書庫鍵") then 
+    putWaitMsg "text",1
+    deleteItem "書庫鍵"
+    drawBag
+  else if IsUsingItem("合鍵屋鍵複製") then
+    putWaitMsg "text",2
+    drawBag
+  else if IsUsingItem("星万能鍵複製") then
+    putWaitMsg "text",2
+    drawBag
+  else if IsUsingItem("書庫鍵複製") then 
+    putWaitMsg "text",2
+    drawBag
+  end if
+  
+  clrUsingItem
+  go to the frame
+end
+
+=== miembro 13    (cast 48) ===
+on mouseUp
+  if doubleClick() then
+    if existItem("星万能鍵") or existItem("書庫鍵") or existItem("合鍵屋鍵") then
+      nothing
+    else
+      deleteItem("星万能鍵")
+      deleteItem("書庫鍵")
+      deleteItem("合鍵屋鍵")
+      
+      getItem("星万能鍵")
+    end if
+  end if
+end
+
+=== miembro 14    (cast 52) ===
+on mouseUp
+  if doubleClick() then
+    if existItem("星万能鍵") or existItem("書庫鍵") or existItem("合鍵屋鍵") then
+      nothing
+    else
+      deleteItem("星万能鍵")
+      deleteItem("書庫鍵")
+      deleteItem("合鍵屋鍵")
+      
+      getItem("書庫鍵")
+    end if
+  end if
+end
+

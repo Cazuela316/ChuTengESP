@@ -1,0 +1,1037 @@
+=== miembro 500    (cast 19) ===
+--　共有ムービースクリプト
+
+
+--　プログラムの初期化を行う
+--　全体で、一度だけ実行されるべき
+on initProgram
+  global loadx
+  global rootdir
+  
+  clearGlobals
+  set loadx=FALSE
+  initGame
+end
+
+on initGame
+  global loadx
+  
+  clearglobals
+  
+  set loadx=FALSE
+  initList
+  initMovie
+  
+  --　閉じたバッグ
+  drawCloseBag
+end  
+
+
+--　各ムービーは、on startMovieで呼び出し、ムービーの最初に必ず実行すること
+--　もしくは、これと同じような処理を行うこと
+on initMovie
+  global bagFlag
+  global canSave
+  global sndBusy
+  set sndBusy=FALSE
+  
+  set the exitLock to true
+  when keydown then shortcut
+  
+  saveDisable
+  
+  --　マウスカーソルの設定をする  
+  set the cursor of sprite 3 to [702,703]
+  set the cursor of sprite 4 to [704,705]
+  set the cursor of sprite 5 to [700,701]
+  
+  repeat with i=1 to 24
+    set the visibility of sprite i to TRUE
+  end repeat
+  
+  
+  --　バッグの表示位置の設定
+  repeat with i=39 to 45
+    set the puppet of sprite i to true
+    set the ink of sprite i to 36
+    set the type of sprite i to 1
+    -- 639-48*7=303
+    set the locH of sprite i to 303+(i-39)*48
+    set the locV of sprite i to 448
+  end repeat
+  
+  initScene
+  setGScene
+end
+
+on shortCut
+  global canSave
+  
+  set kx=key()
+  if commandDown () then
+    if "Qq." contains kx then 
+      quitChuTeng
+    else if "Nn" contains kx then 
+      newGame
+    else if "Oo" contains kx then 
+      loadGame
+    else if "Ss" contains kx and canSave=TRUE then 
+      saveGame
+    end if
+  end if
+end
+
+on quitChuTeng
+  global rootdir
+  setloadx
+  pushPuppet
+  cursoroff
+  playFMov "","chutnban:credit.dir"
+end
+
+on setloadx
+  global loadx
+  set loadx=TRUE
+end
+
+--　そのシーンでのみ有効な変数を初期化する
+on initTempVariable
+  global dma,dmb,dmc,dmd,dme,dmf
+  set dma=0
+  set dmb=0
+  set dmc=0
+  set dmd=0
+  set dme=0
+  set dmf=0
+end
+
+--　シーンの最初に必ず実行すること
+--　initScene シーンの名前
+on initScene sname
+  global loadx
+  if loadx=TRUE then
+    popPuppet
+  else
+    --　使用可能アイテムリストをクリアー  
+    clrCanUse
+    
+    --　シーン名と、使用中アイテムをクリアー  
+    clrSFlag
+    
+    --　各シーンが一時的に使用する変数を初期化する
+    initTempVariable
+    
+    --　シーンの名前を宣言する
+    ThisSceneIs sname
+    
+    --　画面に表示しているメッセージを消去する  
+    clrMsg
+    
+    --　バッグを表示する  
+    drawBag
+  end if
+  set loadx=FALSE
+end
+
+
+
+--　条件関係　---------------------------------------------------------------------
+
+--　そのシーンでのみ有効な「シーン名」「使用中アイテム名」をクリアーする
+on clrSFlag
+  thisSceneIs ""
+  --  usingItemIs ""
+  clrUsingItem
+end
+
+--　使用可能アイテムリストを初期化する
+--　各シーンで使用可能なアイテムリストなので、各シーンで毎回初期化する
+on clrCanUse
+  global canUseList
+  set canUseList=[]
+end
+
+
+--　シーンの名前をセットする
+on ThisSceneIs str
+  global sceneName
+  set sceneName=str
+end
+
+--　シーンのたった今使用したアイテム名をセットする
+on UsingItemIs str
+  global usingItem
+  set usingItem=str
+end
+
+--　アイテム使用の判定が終わったら、これでクリアーしよう
+--　シーンが変われば、自動的にクリアーされるが、同じシーンで、go to the frame
+--　を使用している場合なんかに使おう
+on clrUsingItem
+  UsingItemIs ""
+end
+
+
+--　シーンの名前をチェックする
+--　そのシーンならばｔｒｕｅ　そうでなければｆａｌｓｅ
+on IsThisScene str
+  global sceneName
+  if sceneName=str then
+    return true
+  else
+    return false
+  end if
+end
+
+--　使用中のアイテム名ををチェックする
+--　使っているならばｔｒｕｅ　そうでなければｆａｌｓｅ
+on IsUsingItem str
+  global usingItem
+  if usingItem=str then
+    return true
+  else
+    return false
+  end if
+end
+
+
+
+--　アイテムリスト関係　-----------------------------------------------------------
+
+--　アイテムリストと条件リストを初期化する
+--　使用法　initList
+--　最初に実行しないと、エラーになる
+on initList
+  global itemList
+  global conditionList
+  global canUseList
+  set canUseList=[]
+  set conditionList=[]
+  set itemList=[]
+  initPuppetList
+end
+
+--　アイテムを持ち物に追加する
+--　使用法　appendItem アイテムの名前（ストリング）
+--　アイテムはitemListに追加される
+on appendItem itm
+  global itemList
+  
+  if not existItem(itm) then
+    if count(itemList)>100 then
+      --    alert "これ以上もてません"
+      nothing
+    else
+      append itemList,itm
+    end if
+  end if
+end
+
+--　アイテムを持ち物から削除する
+--　使用法　deleteItem アイテムの名前（ストリング）
+--　アイテムはitemListから削除される
+on deleteItem itm
+  global itemList
+  
+  repeat with i=1 to count(itemList)
+    if getAt(itemList,i)=itm then
+      deleteAt itemList,i
+      exit
+    end if
+  end repeat
+end
+
+--　アイテムが持ち物に含まれるかを調べる
+--　使用法　existItem(アイテムの名前（ストリング))
+--　用例　　existItem("血の宝珠")
+--　返値　　持ち物にあればtrue　なければfalse
+on existItem itm
+  global itemList
+  
+  repeat with i=1 to count(itemList)
+    if getAt(itemList,i)=itm then
+      return true
+    end if
+  end repeat
+  return false
+end
+
+
+--　アイテムを使用可能アイテムリストに追加する
+on appendCanUse itm
+  global canUseList
+  
+  if not existCanUse(itm) then
+    if count(canUseList)>100 then
+      --      alert "使用可能アイテムリストがいっぱいです"
+      nothing
+    else
+      append canUseList,itm
+    end if
+  end if
+end
+
+--　アイテムのすべてを使用可能リストに追加する
+on appendCanUseAll
+  global itemList
+  
+  repeat with i=1 to count(itemList)
+    appendCanUse(GetAt(itemlist,i))
+  end repeat
+end
+
+
+--　使用可能アイテムリストから削除する
+on deleteCanUse itm
+  global canUseList
+  
+  repeat with i=1 to count(canUseList)
+    if getAt(canUseList,i)=itm then
+      deleteAt canUseList,i
+      exit
+    end if
+  end repeat
+end
+
+--　アイテムが使用可能アイテムに含まれるかを調べる
+--　返値　　含まれればtrue　なければfalse
+on existCanUse itm
+  global canUseList
+  
+  repeat with i=1 to count(canUseList)
+    if getAt(canUseList,i)=itm then
+      return true
+    end if
+  end repeat
+  return false
+end
+
+--　メッセージを表示して、アイテムを手に入れる
+--　共有キャスト、もしくは各ムービーに　"アイテム名mes"を入れておくこと
+on getItem itemName
+  puppetSound "GETTING AN ITEM"
+  putMsg itemName & "mes",0
+  updateStage
+  appendItem itemName
+  repeat while soundBusy(1)
+    nothing
+  end repeat
+  drawBag
+  clrMsg
+  puppetSound 0
+end
+
+--　音を鳴らして、メッセージを表示するだけ
+on getItemx itemName
+  puppetSound "GETTING AN ITEM"
+  putMsg itemName & "mes",0
+  updateStage
+  repeat while soundBusy(1)
+    nothing
+  end repeat
+  clrMsg
+  puppetSound 0
+end
+
+--　usingItemが指しているアイテムをitemListから削除する
+on deleteThisItem
+  global usingItem
+  deleteItem(usingItem)
+  drawBag
+end
+
+
+
+
+--　条件を追加する
+--　使用法　appendCondition 条件（ストリング）
+on appendCondition itm
+  global conditionList
+  
+  if not existCondition(itm) then
+    if count(conditionList)>100 then
+      nothing
+    else
+      append conditionList,itm
+    end if
+  end if
+end
+
+--　条件を削除する
+--　使用法　deleteCondition 条件（ストリング）
+on deleteCondition itm
+  global conditionList
+  
+  repeat with i=1 to count(conditionList)
+    if getAt(conditionList,i)=itm then
+      deleteAt conditionList,i
+      exit
+    end if
+  end repeat
+end
+
+--　条件が成立するかを調べる
+--　使用法　existCondition(条件（ストリング))
+--　用例　　existCondition("血の宝珠")
+--　返値　　持ち物にあればtrue　なければfalse
+on existCondition itm
+  global conditionList
+  
+  repeat with i=1 to count(conditionList)
+    if getAt(conditionList,i)=itm then
+      return true
+    end if
+  end repeat
+  return false
+end
+
+
+on pmsg plus
+  putMsg "text",plus
+end
+
+
+on putGrp cn,plus
+  set the puppet of sprite 37 to true
+  set the forecolor of sprite 37 to 255
+  set the backcolor of sprite 37 to 0
+  set the ink of sprite 37 to 0
+  set the type of sprite 37 to 1
+  set the castNum of sprite 37 to the number of cast cn+plus  
+  set the locH of sprite 37 to 320-(the width of sprite 37)/2
+  set the locV of sprite 37 to 400-(the width of sprite 37)/2
+  
+  set the visibility of sprite 37 to true
+  updateStage
+end
+
+
+----
+--　メッセージを表示する
+--　使用法　putMsg　テキストデータキャストの始まりの名前、それからいくつ目か？
+on putMsg cn,plus
+  set the puppet of sprite 37 to true
+  set the ink of sprite 37 to 36
+  
+  set the type of sprite 37 to 1
+  set the castNum of sprite 37 to the number of cast cn+plus  
+  
+  set the locH of sprite 37 to 320
+  set the locV of sprite 37 to 390
+  set the visibility of sprite 37 to true
+  updateStage
+end
+
+--　メッセージを表示して、一定時間待つ
+--　使用法　putWaitMsg　テキストデータキャストの始まりの名前、それからいくつ目か
+on putWaitMsg cn,plus
+  putMsg cn,plus
+  wait 180
+  clrMsg  
+end
+
+on wait xx
+  startTimer
+  repeat while the timer<xx
+    nothing
+  end repeat
+end
+
+
+--　メッセージをクリアーする
+on clrMsg
+  putMsg "textClear",0  
+end
+
+
+
+--　ジャンプ関係ハンドラー　--------------------------------------------------
+--　カーソル設定、シーン変数クリアーをして、指定の部分にジャンプする
+
+--　同一ムービー内の、シーン間ジャンプ
+on goL label
+  go to label
+end
+
+on goF label
+  go to label
+end
+
+--　endThenGoでＱＴが再生されたら、カーソルが元に戻るので、これでいいのだ
+on goFnt
+  go to the frame+1
+end  
+
+on goR label
+  go to label
+end
+
+--　クイックタイムが終わったら、指定されたシーンにジャンプする
+--　使用法　endThenGo 飛び先ラベル
+--　用例　　endThenGo "a3"
+on endThenGo label
+  if the movieTime of sprite 35 < the duration of cast the castNum of sprite 35 then
+    go to the frame
+  else
+    go to label
+  end if
+end
+
+--　クイックタイムが終わったら、指定された別ムービーにジャンプする
+--　使用法　endThenGoFMov 飛び先ラベル
+--　用例　　endThenGoFMov "a3"
+on endThenGoFMov label,lmovie
+  if the movieTime of sprite 35 < the duration of cast the castNum of sprite 35 then
+    go to the frame
+  else
+    goFMov label,lmovie
+  end if
+end
+
+--　別ムービー間ジャンプ
+on goFMov label,lmovie
+  global rtmovie
+  global rootdir
+  global ulflag
+  
+  if ulflag then unload
+  
+  cursoroff
+  
+  set rtmovie=the movie
+  if lmovie contains ":" then
+    if label="" then
+      go to movie rootdir & pathtodos(lmovie)
+    else
+      go to label of movie rootdir & pathtodos(lmovie)
+    end if
+  else
+    if label="" then
+      go to movie lmovie
+    else
+      go to label of movie lmovie
+    end if
+  end if
+end
+
+--　別ムービー間コール
+on playFMov label,lmovie
+  global rootdir
+  
+  global ulflag
+  
+  if ulflag then unload
+  
+  cursoroff
+  
+  if lmovie contains ":" then
+    if label="" then
+      play movie rootdir & pathtodos(lmovie)
+    else
+      play label of movie rootdir & pathtodos(lmovie)
+    end if
+  else
+    if label="" then
+      play movie lmovie
+    else
+      play label of movie lmovie
+    end if
+  end if
+end
+
+
+--　goFMovで呼び出されたムービーから、元のムービーに戻る
+on retLMov label
+  retMov label
+end
+
+on retFMov label
+  retMov label
+end
+
+on retRMov label
+  retMov label
+end
+
+on retMov label
+  global rtmovie
+  global rootdir
+  
+  goFMov label,rtmovie
+end
+
+on cursoroff
+  --　ディレクター使いの神　高木敏光様のお知恵により、ウィンドーズでのGPEはなくなった  
+  cursor 0
+  repeat with i=1 to 48
+    set the cursor of sprite i to 0
+  end repeat
+end
+
+=== miembro 512    (cast 150) ===
+-- DOSのパスに変換する
+--　go to movie rootdir & pathtodos("battle:end.dir")　のように使用する
+--　こんなことをやるより、相対パスを使った方がいい
+--　マック、ウィンドーズ、どちらでも使えるファイル区切り子はないのだろうか・・・
+on pathtodos src
+  if machineType()<256 then
+    return src
+  else
+    repeat with i=1 to length(src)
+      if char i of src=":" then put  "\" into char i of src
+    end repeat
+    return src
+  end if
+end
+
+=== miembro 508    (cast 225) ===
+on gohf
+  global pcv
+  put pcv+39
+  cursoroff
+  go to frame (pcv+39) of movie "hosiloop.dir"
+end
+
+on gohb
+  global pcvB
+  put pcvB+39
+  cursoroff
+  go to frame (pcvB+39) of movie "hosiloop.dir"
+end
+
+=== miembro 510    (cast 296) ===
+--　キャストスクリプトで、バッグをダブルクリックするとここに飛ぶように設定してある。
+on clickBag
+  global bagFlag
+  if bagFlag then
+    -- バッグを閉じる
+    closeBag
+  else
+    --バッグを開く
+    openBag
+  end if
+end
+
+--　バッグを閉じる
+on closeBag
+  global bagFlag
+  set bagFlag=false
+  
+  drawCloseBag
+  updateStage
+end
+
+--　バッグを開く
+on openBag
+  global bagFlag
+  set bagFlag=true
+  
+  drawOpenBag
+  updateStage
+end
+
+--　閉じたバッグを画面に表示する
+on drawCloseBag
+  set the castNum of sprite 45 to the number of cast "bagClose"
+  repeat with i=39 to 44
+    set the visibility of sprite i to false
+  end repeat
+  updateStage
+end
+
+--　バッグを画面から消す
+on eraseBag
+  repeat with i=39 to 45
+    set the visibility of sprite i to false
+  end repeat
+end
+
+
+
+
+--　開いたバッグを画面に表示する
+on drawOpenBag
+  global itemList
+  global iln
+  
+  set ils0=0
+  set ils1=(count(itemList)-1)/4
+  if iln<ils0 then set iln=ils1
+  if iln>ils1 then set iln=ils0
+  
+  if count(itemList)>4 then 
+    set the visibility of sprite 39 to true
+    set the castNum of sprite 39 to the number of cast "lArrow"
+    
+    set the visibility of sprite 44 to true
+    set the castNum of sprite 44 to the number of cast "rArrow"
+  else
+    set the visibility of sprite 39 to FALSE
+    set the visibility of sprite 44 to FALSE
+  end if
+  
+  set the visibility of sprite 45 to true
+  set the castNum of sprite 45 to the number of cast "bagOpen"
+  
+  set ils0=iln*4
+  set ils1=count(itemList)
+  
+  repeat with i=1 to 4
+    if (ils0+i)<=ils1 then  
+      set the visibility of sprite i+39 to true
+      set the castNum of sprite i+39 to the number of cast getAt(itemList,ils0+i)
+    else
+      set the visibility of sprite i+39 to false
+    end if
+  end repeat
+  
+  updateStage
+end
+
+on scroll xx
+  global iln
+  global itemList
+  
+  set ils0=0
+  set ils1=(count(itemList)-1)/4
+  
+  set iln=iln+xx
+  if iln<ils0 then set iln=ils1
+  if iln>ils1 then set iln=ils0
+  
+  drawBag
+end
+
+
+--　すべてのアイテムを手に入れる
+on getAllItem
+  global itemList
+  repeat with i=the number of cast "itemBegin"+1 to the number of cast "itemEnd"-1
+    appendItem(the name of cast i)
+  end repeat
+end
+
+
+--　画面下部のアイテムをダブルクリックするとここに飛んでくる
+on useItem
+  global usingItem
+  global reent
+  --    UsingItemIs the name of cast (the mouseCast)
+  UsingItemIs the name of cast (the castNum of sprite ClickOn())
+  
+  --　前バージョンでは各ムービーで定義されるitemHandlerを呼び出していたが、廃止した
+  
+  if not existCanUse(usingItem) then
+    set reent=TRUE
+    set oldmsg=the castNum of sprite 37
+    putWaitMsg "なにもおこらなかった",0
+    clrUsingItem
+    set the castNum of sprite 37 to oldmsg
+    set reent=FALSE
+  end if
+end
+
+on ucx
+  global reent
+  set reent=FALSE
+  if doubleClick() and reent=FALSE then
+    useItem
+  end if  
+end
+
+--　バッグを描画する
+--　ムービーが変わったとき、on startMovieで実行されるべきハンドラー
+on drawBag
+  global bagnodraw
+  global bagFlag
+  if bagnodraw=TRUE then
+    set bagnodraw=FALSE
+    return
+  else
+    if bagFlag=true then
+      drawOpenBag
+    else
+      drawCloseBag
+    end if
+    updateStage
+  end if
+end
+
+
+--　チャンネル３５（中天のクイックタイムチャンネル）のムービータイムをセットする
+--  repeat while the movieTime of sprite 35 <> mt　--これがあるとWindowsでは無限ループになる
+--  end repeat
+on setMovieTime mt
+  set the movieTime of sprite 35 to mt
+end
+
+
+--　お暇ならきてよね
+on idle
+  global eMenu,canSave
+  if the mouseV<24 and eMenu=0 then
+    installMenu the number of cast "Menu"
+    checkMarkSoundMenu
+    set the enabled of menuitem "Save Game" of menu "File" to canSave
+    set eMenu=1
+    exit
+  else if the mouseV>=24 and eMenu=1 then
+    installMenu 0
+    set eMenu=0
+    exit
+  end if
+end
+
+--　音の大きさメニューの現在の音の大きさをマークする
+on CheckMarkSoundMenu
+  if the soundLevel>=0 and the soundLevel<=7 then set the checkMark of menuItem (the soundLevel+1) of menu "Sound" to true
+end
+
+on saveGame 
+  global itemList,canUseList,conditionList
+  
+  global rtMovie,usingItem,sceneName
+  global dma,dmb,dmc,dmd,dme,dmf
+  global bagFlag
+  global iln
+  global eMenu,canSave
+  
+  global moveFlag,nowFrame
+  global pictCast,pictCastB,pcv,pcvB
+  
+  global rtval,sunx,suny
+  global xxdir
+  
+  global pptLocH,pptLocV
+  global pptInk,pptType
+  global pptVis,pptCastNum
+  global pptppt
+  
+  global gscene
+  global sndBusy,sndName
+  
+  pushPuppet
+  
+  put "***ChuTeng-SaveData***" into line 1 of str
+  put the text of cast "halert" into line 3 of str  
+  
+  -- 2行目=パス名とファイル名
+  put pathname() & movie() into line 102 of str
+  
+  -- 3行目=フレーム番号
+  put frame() into line 103 of str
+  
+  put rtmovie into line 105 of str
+  put usingItem into line 106 of str
+  put sceneName into line 107 of str
+  
+  put dma into line 108 of str
+  put dmb into line 109 of str
+  put dmc into line 110 of str
+  put dmd into line 111 of str
+  put dme into line 112 of str
+  put dmf into line 113 of str
+  
+  put bagFlag into line 114 of str
+  put iln into line 115 of str
+  
+  put moveFlag into line 116 of str
+  put nowFrame into line 117 of str
+  put pictCast into line 118 of str
+  put pictCastB into line 119 of str
+  put pcv into line 120 of str
+  put pcvB into line 121 of str
+  
+  put rtval into line 122 of str
+  put sunx into line 123 of str
+  put suny into line 124 of str
+  put xxdir into line 125 of str
+  
+  put gscene into line 126 of str
+  
+  put sndBusy into line 127 of str
+  put sndName into line 128 of str
+  
+  put count(itemList) into line 200 of str  
+  repeat with i=1 to count(itemList)
+    put getAt(itemList,i) into line 200+i of str
+  end repeat
+  
+  put count(conditionList) into line 300 of str  
+  repeat with i=1 to count(conditionList)
+    put getAt(conditionList,i) into line 300+i of str
+  end repeat
+  
+  put count(canUseList) into line 400 of str  
+  repeat with i=1 to count(canUseList)
+    put getAt(canUseList,i) into line 400+i of str
+  end repeat
+  
+  repeat with i=1 to 48
+    put getAt(pptLocH,i) into line 500+i*8 of str
+    put getAt(pptLocV,i) into line 500+i*8+1 of str
+    put getAt(pptInk,i) into line 500+i*8+2 of str
+    put getAt(pptType,i) into line 500+i*8+3 of str
+    put getAt(pptVis,i) into line 500+i*8+4 of str
+    put getAt(pptCastNum,i) into line 500+i*8+5 of str
+    put getAt(pptppt,i) into line 500+i*8+6 of str
+  end repeat
+  
+  writeFile str
+end
+
+--
+on writeFile str
+  -- strを書き出すハンドラ
+  put fileIO(mNew,"?write","ChuTeng") into myObj
+  if objectP(myObj) then
+    put myObj(mWriteString, str & RETURN  ) into errorCode
+    if  errorCode <> 0 then
+      alert "　データのセーブに失敗しました。:" && myObj(mError,errorCode)
+      myObj(mDelete)
+    else
+      myObj(mDispose)
+      -- cursor -1
+    end if
+    
+  else if myObj <> -43 then
+    alert "　データのセーブに失敗しました。:" && fileIO(mError,myObj)
+  end if
+end
+
+--
+on NewGame
+  global canSave
+  global rootdir
+  
+  cursoroff
+  if IsThisScene("sumie") then
+    go to frame "newama" of movie rootdir & "lnx.dir"
+  else
+    go to frame "newgame" of movie rootdir & "lnx.dir"
+  end if
+end
+
+
+on LoadGame
+  global rootdir
+  pushPuppet
+  cursoroff
+  
+  play frame "load" of movie rootdir & "lnx.dir"
+end
+
+--
+on readFile
+  -- ファイルから読みだしたデータを返す関数
+  if machineType()>=256 then
+    -- Windows
+    put FileIO(mNew,"?read","TXT") into myObj
+  else
+    -- Mac
+    put FileIO(mNew,"?read","TEXT") into myObj
+  end if
+  if objectP(myObj) then
+    put myObj(mReadFile) into output
+    myObj(mDispose)
+    return output
+  else if myObj <> -43 then
+    alert "　データのロードに失敗しました。:" && fileIO(mError,myObj)
+  end if
+  return false
+end
+
+on SaveEnable
+  global canSave
+  set canSave=TRUE
+end
+
+on SaveDisable
+  global canSave
+  set canSave=FALSE
+end
+
+on canUseMasterKey
+  appendCanUse "星万能鍵"
+  appendCanUse "日万能鍵"
+  appendCanUse "月万能鍵"
+  appendCanUse "星万能鍵複製"
+  appendCanUse "日万能鍵複製"
+  appendCanUse "月万能鍵複製"
+end
+
+on playSound sn
+  global sndBusy,sndName
+  set sndBusy=TRUE
+  set sndName=sn
+  puppetSound sndName
+end
+
+on stopSound
+  global sndBusy,sndName
+  set sndBusy=FALSE
+  set sndName=""
+  puppetSound 0
+end
+
+on initPuppetList
+  global pptLocH,pptLocV
+  global pptInk,pptType
+  global pptVis,pptCastNum
+  global pptppt
+  global sndBusy,sndName
+  
+  set sndBusy=FALSE
+  set sndName=""
+  set pptLocH=[]
+  set pptLocV=[]
+  set pptInk=[]
+  set pptType=[]
+  set pptVis=[]
+  set pptCastNum=[]
+  set pptppt=[]
+end
+
+on pushPuppet
+  global pptLocH,pptLocV
+  global pptInk,pptType
+  global pptVis,pptCastNum
+  global pptppt
+  
+  repeat with i=1 to 48
+    setAt pptLocH,i,the locH of sprite i
+    setAt pptLocV,i,the locV of sprite i
+    setAt pptInk,i,the ink of sprite i
+    setAt pptType,i,the type of sprite i
+    setAt pptVis,i,the visibility of sprite i
+    setAt pptCastNum,i,the castNum of sprite i
+    setAt pptppt,i,the puppet of sprite i
+  end repeat
+end
+
+on popPuppet
+  global pptLocH,pptLocV
+  global pptInk,pptType
+  global pptVis,pptCastNum
+  global pptppt
+  global sndBusy,sndName
+  
+  repeat with i=1 to 48
+    set the locH of sprite i = getAt(pptLocH,i)
+    set the locV of sprite i = getAt(pptLocV,i)
+    set the ink of sprite i = getAt(pptInk,i)
+    set the type of sprite i = getAt(pptType,i)
+    set the visibility of sprite i = getAt(pptVis,i)
+    set the castNum of sprite i = getAt(pptCastNum,i)
+    set the puppet of sprite i = getAt(pptppt,i)
+  end repeat
+  
+  if sndBusy=TRUE then puppetSound sndName
+end
+
+=== miembro 511    (cast 478) ===
+on setGScene
+  global gscene
+  set gscene="amanogawa"
+end
+

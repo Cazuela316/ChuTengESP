@@ -13,17 +13,17 @@ end
 
 === miembro 6    (cast 16) ===
 on exitFrame
-  --Å@ÉfÉBÉXÉvÉåÅ[ä÷åW
+  --　ディスプレー関係
   global beforeColorDepth
   
-  --Å@ÉEÉBÉìÉhÅ[ÉYÇ≈ÇÕÅAÇQÇTÇUêFÉÇÅ[Éhà»äOÇÕãñâ¬ÇµÇ»Ç¢  
+  --　ウィンドーズでは、２５６色モード以外は許可しない  
   if machineType()>=256 then
     if the colorDepth<>8 then
       alert the text of cast "dwin"
       quit
     end if    
   else if the colorDepth<>8 then
-    --Å@É}ÉbÉLÉìÉgÉbÉVÉÖÇ≈ÇÕñ≥óùñÓóùÇQÇTÇUêFÉÇÅ[ÉhÇ…íºÇ∑
+    --　マッキントッシュでは無理矢理２５６色モードに直す
     --    set beforColorDepth=the colorDepth
     --    set the colorDepth=8
     alert the text of cast "dmac"
@@ -32,19 +32,19 @@ on exitFrame
 end
 
 
--- colorqd()Ç≈ÇÕÅAåªç›Ç™ÉJÉâÅ[ÉÇÅ[ÉhÇ©Ç«Ç§Ç©ÇîªíËÇ≈Ç´Ç»Ç¢
+-- colorqd()では、現在がカラーモードかどうかを判定できない
 on oldexitFrame
-  --Å@ÉfÉBÉXÉvÉåÅ[ä÷åW
+  --　ディスプレー関係
   global beforeColorDepth
   
-  --Å@ÉEÉBÉìÉhÅ[ÉYÇ≈ÇÕÅAÇQÇTÇUêFÉÇÅ[Éhà»äOÇÕãñâ¬ÇµÇ»Ç¢  
+  --　ウィンドーズでは、２５６色モード以外は許可しない  
   if machineType()>=256 then
     if the colorDepth<>8 or (not colorQD() ) then
       alert the text of cast "dwin"
       quit
     end if    
   else if the colorDepth<>8 or (not colorQD() ) then
-    --Å@É}ÉbÉLÉìÉgÉbÉVÉÖÇ≈ÇÕñ≥óùñÓóùÇQÇTÇUêFÉÇÅ[ÉhÇ…íºÇ∑
+    --　マッキントッシュでは無理矢理２５６色モードに直す
     --    set beforColorDepth=the colorDepth
     --    set the colorDepth=8
     alert the text of cast "dmac"
@@ -73,7 +73,7 @@ end
 
 === miembro 8    (cast 42) ===
 on exitFrame
-  --Å@ÉNÉCÉbÉNÉ^ÉCÉÄÇ™égópÇ≈Ç´Ç»Ç¢èÍçá
+  --　クイックタイムが使用できない場合
   if not quickTimePresent() then
     if machineType()<256 then
       alert the text of cast "qtmac"
@@ -87,7 +87,7 @@ end
 
 === miembro 9    (cast 57) ===
 on exitFrame
---Å@ÉãÅ[ÉgÉfÉBÉåÉNÉgÉäÅ[Çê›íËÇ∑ÇÈ
+--　ルートディレクトリーを設定する
   global rootdir
   set rootdir=the pathname
   set rootdir="\ChuTeng\program\"

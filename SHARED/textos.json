@@ -1,20 +1,20 @@
 {
  "source": "SHARED.DIR",
- "encoding": "cp1252",
+ "encoding": "cp932",
  "entries": [
   {
    "id": 45,
    "cast_chunk": 62,
    "cast_slot": 24,
-   "original": "ƒ„ƒLƒgƒŠ‚ðŽè‚É“ü‚ê‚½",
-   "translation": "ƒ„ƒLƒgƒŠ‚ðŽè‚É“ü‚ê‚½"
+   "original": "ヤキトリを手に入れた",
+   "translation": "ヤキトリを手に入れた"
   },
   {
    "id": 57,
    "cast_chunk": 96,
    "cast_slot": 90,
-   "original": "ƒAƒCƒeƒ€‚Ì�I‚í‚è",
-   "translation": "ƒAƒCƒeƒ€‚Ì�I‚í‚è"
+   "original": "アイテムの終わり",
+   "translation": "アイテムの終わり"
   },
   {
    "id": 76,
@@ -27,22 +27,22 @@
    "id": 78,
    "cast_chunk": 43,
    "cast_slot": 29,
-   "original": "ƒAƒCƒeƒ€‚ÌŽn‚Ü‚è",
-   "translation": "ƒAƒCƒeƒ€‚ÌŽn‚Ü‚è"
+   "original": "アイテムの始まり",
+   "translation": "アイテムの始まり"
   },
   {
    "id": 84,
    "cast_chunk": 94,
    "cast_slot": 6,
-   "original": "menu:@\nAbout \"Chu-Teng\"Åalert the text of cast \"copyright\"\nmenu:File\nNew Game/NÅNewGame\nOpen Game/OÅLoadGame\nSave Game/SÅSaveGame\n(-\nQuit/QÅquitChuTeng\nmenu:Sound\nno soundÅset the soundLevel = 0\nLevel 1Åset the soundLevel = 1\nLevel 2Åset the soundLevel = 2\nLevel 3Åset the soundLevel = 3\nLevel 4Åset the soundLevel = 4\nLevel 5Åset the soundLevel = 5\nLevel 6Åset the soundLevel = 6\nLevel 7Åset the soundLevel = 7\n",
-   "translation": "menu:@\nAbout \"Chu-Teng\"Åalert the text of cast \"copyright\"\nmenu:File\nNew Game/NÅNewGame\nOpen Game/OÅLoadGame\nSave Game/SÅSaveGame\n(-\nQuit/QÅquitChuTeng\nmenu:Sound\nno soundÅset the soundLevel = 0\nLevel 1Åset the soundLevel = 1\nLevel 2Åset the soundLevel = 2\nLevel 3Åset the soundLevel = 3\nLevel 4Åset the soundLevel = 4\nLevel 5Åset the soundLevel = 5\nLevel 6Åset the soundLevel = 6\nLevel 7Åset the soundLevel = 7\n"
+   "original": "menu:@\nAbout \"Chu-Teng\"ﾅalert the text of cast \"copyright\"\nmenu:File\nNew Game/NﾅNewGame\nOpen Game/OﾅLoadGame\nSave Game/SﾅSaveGame\n(-\nQuit/QﾅquitChuTeng\nmenu:Sound\nno soundﾅset the soundLevel = 0\nLevel 1ﾅset the soundLevel = 1\nLevel 2ﾅset the soundLevel = 2\nLevel 3ﾅset the soundLevel = 3\nLevel 4ﾅset the soundLevel = 4\nLevel 5ﾅset the soundLevel = 5\nLevel 6ﾅset the soundLevel = 6\nLevel 7ﾅset the soundLevel = 7\n",
+   "translation": "menu:@\nAbout \"Chu-Teng\"ﾅalert the text of cast \"copyright\"\nmenu:File\nNew Game/NﾅNewGame\nOpen Game/OﾅLoadGame\nSave Game/SﾅSaveGame\n(-\nQuit/QﾅquitChuTeng\nmenu:Sound\nno soundﾅset the soundLevel = 0\nLevel 1ﾅset the soundLevel = 1\nLevel 2ﾅset the soundLevel = 2\nLevel 3ﾅset the soundLevel = 3\nLevel 4ﾅset the soundLevel = 4\nLevel 5ﾅset the soundLevel = 5\nLevel 6ﾅset the soundLevel = 6\nLevel 7ﾅset the soundLevel = 7\n"
   },
   {
    "id": 420,
    "cast_chunk": 242,
    "cast_slot": 9,
-   "original": "�@‚±‚Ìƒtƒ@ƒCƒ‹‚Í�A�u’†“V�v‚Ìƒf�[ƒ^ƒZ�[ƒu—pƒtƒ@ƒCƒ‹‚Å‚·�B•Û‘¶‚µ‚½ƒf�[ƒ^‚Ì�ó‘Ô‚©‚çƒQ�[ƒ€‚ð�ÄŠJ‚·‚é�ê�‡‚Í�A�u’†“VƒXƒ^�[ƒg�v‚ÌƒAƒCƒRƒ“‚ðƒ_ƒuƒ‹ƒNƒŠƒbƒN‚µ‚Ä�Aƒ�ƒjƒ…�[ƒo�[‚Ì�uFile�v‚©‚ç�uOpen Game�v‚ð‘I‘ð‚µ�Aƒ��[ƒh‚µ‚½‚¢ƒf�[ƒ^‚ðŠJ‚¢‚Ä‚­‚¾‚³‚¢�B",
-   "translation": "�@‚±‚Ìƒtƒ@ƒCƒ‹‚Í�A�u’†“V�v‚Ìƒf�[ƒ^ƒZ�[ƒu—pƒtƒ@ƒCƒ‹‚Å‚·�B•Û‘¶‚µ‚½ƒf�[ƒ^‚Ì�ó‘Ô‚©‚çƒQ�[ƒ€‚ð�ÄŠJ‚·‚é�ê�‡‚Í�A�u’†“VƒXƒ^�[ƒg�v‚ÌƒAƒCƒRƒ“‚ðƒ_ƒuƒ‹ƒNƒŠƒbƒN‚µ‚Ä�Aƒ�ƒjƒ…�[ƒo�[‚Ì�uFile�v‚©‚ç�uOpen Game�v‚ð‘I‘ð‚µ�Aƒ��[ƒh‚µ‚½‚¢ƒf�[ƒ^‚ðŠJ‚¢‚Ä‚­‚¾‚³‚¢�B"
+   "original": "　このファイルは、「中天」のデータセーブ用ファイルです。保存したデータの状態からゲームを再開する場合は、「中天スタート」のアイコンをダブルクリックして、メニューバーの「File」から「Open Game」を選択し、ロードしたいデータを開いてください。",
+   "translation": "　このファイルは、「中天」のデータセーブ用ファイルです。保存したデータの状態からゲームを再開する場合は、「中天スタート」のアイコンをダブルクリックして、メニューバーの「File」から「Open Game」を選択し、ロードしたいデータを開いてください。"
   }
  ]
 }
