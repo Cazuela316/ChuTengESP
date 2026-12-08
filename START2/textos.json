@@ -7,35 +7,35 @@
    "cast_chunk": 22,
    "cast_slot": 10,
    "original": "これは、プロジェクターによって呼び出させる、一番最初に実行されるムービーです。",
-   "translation": "これは、プロジェクターによって呼び出させる、一番最初に実行されるムービーです。"
+   "translation": "Este es el video que se reproduce primero y que se muestra en el proyector."
   },
   {
    "id": 31,
    "cast_chunk": 76,
    "cast_slot": 0,
    "original": "　「中天」を再生するには、１３インチカラーモニター以上（２５６色表示可能な物）が必要です。",
-   "translation": "　「中天」を再生するには、１３インチカラーモニター以上（２５６色表示可能な物）が必要です。"
+   "translation": "[Chu-Teng] requiere un monitor de 13 pulgadas o mas (que pueda mostrar 256 colores)."
   },
   {
    "id": 52,
    "cast_chunk": 53,
    "cast_slot": 1,
    "original": "　「中天」を再生するには、６４０ｘ４８０ドット、２５６色表示可能な環境が必要です。",
-   "translation": "　「中天」を再生するには、６４０ｘ４８０ドット、２５６色表示可能な環境が必要です。"
+   "translation": "[Chu-Teng] requiere una tarjeta VGA capaz de mostrar 256 colores (colores 8-bit) en una minima resolucion de 640 por 480 pixeles."
   },
   {
    "id": 54,
    "cast_chunk": 56,
    "cast_slot": 3,
    "original": "　「ＱｕｉｃｋＴｉｍｅ(TM)」がインストールされていません。セットアッププログラムを起動して、インストールしてください。",
-   "translation": "　「ＱｕｉｃｋＴｉｍｅ(TM)」がインストールされていません。セットアッププログラムを起動して、インストールしてください。"
+   "translation": "[QuickTime] no esta instalado. Inicia el instalador del juego para instalarlo."
   },
   {
    "id": 84,
    "cast_chunk": 80,
    "cast_slot": 2,
    "original": "　「ＱｕｉｃｋＴｉｍｅ(TM)」がインストールされていません。付属の「ＱｕｉｃｋＴｉｍｅ(TM)」（v2.0）を、現在起動している「システムフォルダ内の「機能拡張」フォルダの中にコピーをしたあと、再起動してください。",
-   "translation": "　「ＱｕｉｃｋＴｉｍｅ(TM)」がインストールされていません。付属の「ＱｕｉｃｋＴｉｍｅ(TM)」（v2.0）を、現在起動している「システムフォルダ内の「機能拡張」フォルダの中にコピーをしたあと、再起動してください。"
+   "translation": "[Quick Time] no esta instalado. Se recomienda [Quick Time](v2.0) el cual viene incluido en este disco. Lo puede instalar ejecutando el instalador de QuickTime."
   }
  ]
 }
